@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>YOON ARCHIVE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ==========================================================================
+         YOON ARCHIVE — Editorial Design System
+         Colors: #FFFFFF background, #000000 text, #0000FF accent
+         ========================================================================== */
+      :root {
+        --bg: #ffffff;
+        --text: #000000;
+        --text-muted: #666666;
+        --text-subtle: #999999;
+        --accent: #0000ff;
+        --border: #e6e6e6;
+        --surface: #f7f7f7;
+        --header-height: 112px;
+        --intro-object-position: center center;
+        --font-serif: "Cormorant Garamond", "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+        --font-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img,
+      video {
+        display: block;
+        max-width: 100%;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 1.5px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      /* ==========================================================================
+         App Shell & Independent Scroll Area
+         ========================================================================== */
+      .app-shell {
+        position: relative;
+        width: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        background-color: var(--bg);
+      }
+
+      .view-stage {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      .view-scroll {
+        width: 100%;
+        height: 100dvh;
+        padding-top: var(--header-height);
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: #cccccc transparent;
+        animation: viewFadeIn 0.38s var(--ease) both;
+      }
+
+      .view-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .view-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .view-scroll::-webkit-scrollbar-thumb {
+        background: #d4d4d4;
+        border-radius: 999px;
+      }
+
+      .view-scroll::-webkit-scrollbar-thumb:hover {
+        background: #999999;
+      }
+
+      @keyframes viewFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ==========================================================================
+         Fixed Top Header (Shared across every route)
+         ========================================================================== */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--header-height);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 0 20px;
+        background-color: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+      }
+
+      .site-header.is-intro {
+        background-color: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom-color: rgba(0, 0, 0, 0.07);
+      }
+
+      .brand-button {
+        font-family: var(--font-serif);
+        font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-indent: 0.24em;
+        line-height: 1.1;
+        color: var(--text);
+        white-space: nowrap;
+        transition: color 0.2s ease;
+      }
+
+      .brand-button:hover {
+        color: var(--accent);
+      }
+
+      .header-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(10px, 2vw, 24px);
+        flex-wrap: nowrap;
+        max-width: 100%;
+      }
+
+      .nav-sep {
+        font-family: var(--font-serif);
+        font-size: 0.78rem;
+        color: #bdbdbd;
+        user-select: none;
+        line-height: 1;
+      }
+
+      .nav-item {
+        position: relative;
+        font-family: var(--font-serif);
+        font-size: clamp(0.82rem, 1.05vw, 0.96rem);
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-indent: 0.18em;
+        color: var(--text);
+        padding: 4px 2px;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+      }
+
+      .nav-item::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -2px;
+        height: 1px;
+        background-color: var(--accent);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.28s var(--ease);
+      }
+
+      .nav-item:hover,
+      .nav-item.is-active {
+        color: var(--accent);
+      }
+
+      .nav-item.is-active::after {
+        transform: scaleX(1);
+      }
+
+      /* ==========================================================================
+         INTRO View (Fullscreen Background Video)
+         ========================================================================== */
+      .intro-stage {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        background-color: #fafaf8;
+        animation: introFadeIn 0.45s var(--ease) both;
+      }
+
+      @keyframes introFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .intro-media {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: var(--intro-object-position);
+        pointer-events: none;
+      }
+
+      .intro-veil {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 50% 54%,
+          rgba(255, 255, 255, 0.34) 0%,
+          rgba(255, 255, 255, 0.14) 55%,
+          rgba(255, 255, 255, 0.26) 100%
+        );
+        pointer-events: none;
+      }
+
+      .intro-content {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        height: 100%;
+        padding: calc(var(--header-height) + 20px) 24px 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .intro-title {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: clamp(2.2rem, 6.2vw, 5.2rem);
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-indent: 0.24em;
+        line-height: 1.16;
+        color: #000000;
+        text-shadow:
+          0 0 12px rgba(255, 255, 255, 0.98),
+          0 0 32px rgba(255, 255, 255, 0.92),
+          0 2px 18px rgba(255, 255, 255, 0.85);
+      }
+
+      .intro-subtitle {
+        margin: 18px 0 0;
+        font-family: var(--font-serif);
+        font-size: clamp(0.8rem, 1.15vw, 0.98rem);
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-indent: 0.24em;
+        text-transform: uppercase;
+        color: #222222;
+        text-shadow:
+          0 0 10px rgba(255, 255, 255, 0.96),
+          0 0 22px rgba(255, 255, 255, 0.9);
+      }
+
+      .intro-enter-btn {
+        margin-top: 38px;
+        padding: 11px 28px;
+        border: 1px solid #000000;
+        background-color: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        font-family: var(--font-serif);
+        font-size: 0.84rem;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        text-indent: 0.22em;
+        color: #000000;
+        transition: color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+      }
+
+      .intro-enter-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background-color: rgba(255, 255, 255, 0.96);
+      }
+
+      .intro-play-btn {
+        margin-top: 14px;
+        padding: 6px 14px;
+        border: 1px solid rgba(0, 0, 0, 0.35);
+        background-color: rgba(255, 255, 255, 0.88);
+        font-size: 0.76rem;
+        letter-spacing: 0.08em;
+        color: #000000;
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .intro-play-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* ==========================================================================
+         ABOUT View
+         ========================================================================== */
+      .about-page {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: clamp(40px, 6vw, 84px) clamp(20px, 4.5vw, 56px) 96px;
+      }
+
+      .about-layout {
+        display: grid;
+        grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+        gap: clamp(32px, 6vw, 80px);
+        align-items: start;
+      }
+
+      .about-visual {
+        width: 100%;
+      }
+
+      .about-frame {
+        width: 100%;
+        border: 1px solid var(--border);
+        background-color: #fafafa;
+        overflow: hidden;
+      }
+
+      .about-img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        transition: transform 0.55s var(--ease);
+      }
+
+      .about-caption {
+        margin-top: 12px;
+        font-family: var(--font-serif);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        color: var(--text-subtle);
+      }
+
+      .about-content {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .about-eyebrow {
+        font-family: var(--font-serif);
+        font-size: 0.82rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .about-name {
+        margin: 8px 0 0;
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 3.4vw, 2.75rem);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        line-height: 1.2;
+        color: var(--text);
+      }
+
+      .about-sub {
+        margin: 8px 0 0;
+        font-family: var(--font-serif);
+        font-size: 1rem;
+        letter-spacing: 0.12em;
+        color: var(--text-muted);
+      }
+
+      .about-bio {
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .about-bio p {
+        margin: 0;
+        font-size: 0.98rem;
+        line-height: 1.9;
+        color: var(--text);
+        word-break: keep-all;
+      }
+
+      .about-profile-list {
+        margin: 0;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        row-gap: 12px;
+        column-gap: 16px;
+        font-size: 0.92rem;
+      }
+
+      .about-profile-list dt {
+        color: var(--text-muted);
+        font-family: var(--font-serif);
+        letter-spacing: 0.08em;
+      }
+
+      .about-profile-list dd {
+        margin: 0;
+        color: var(--text);
+        word-break: keep-all;
+      }
+
+      /* ==========================================================================
+         Archive Gallery (ALL / VIDEO / EDIT)
+         ========================================================================== */
+      .archive-page {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 36px clamp(20px, 4.5vw, 64px) 96px;
+      }
+
+      .section-bar {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-label {
+        font-family: var(--font-serif);
+        font-size: 1rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        color: var(--text);
+      }
+
+      .section-count {
+        font-family: var(--font-serif);
+        font-size: 0.82rem;
+        letter-spacing: 0.12em;
+        color: var(--text-muted);
+      }
+
+      /* BEST Works Top Row on ALL */
+      .best-section {
+        margin-bottom: 56px;
+      }
+
+      .best-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      /* 1:1 Square Archive Grid (3 cols PC, 2 cols Tablet & Mobile) */
+      .masonry-board {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .work-card {
+        position: relative;
+        width: 100%;
+        display: block;
+        text-align: left;
+        background-color: var(--surface);
+        overflow: hidden;
+      }
+
+      .work-card.is-best {
+        border: 1px solid #1a1a1a;
+        background-color: #ffffff;
+        transition: border-color 0.25s ease;
+      }
+
+      .work-card.is-best:hover {
+        border-color: var(--accent);
+      }
+
+      .work-card-media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background-color: var(--surface);
+      }
+
+      .work-card-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        transition: transform 0.55s var(--ease);
+      }
+
+      .work-card:hover .work-card-img,
+      .work-card:focus-visible .work-card-img {
+        transform: scale(1.035);
+      }
+
+      .work-card-best-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 3;
+        padding: 4px 10px;
+        font-family: var(--font-serif);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        line-height: 1;
+        color: #ffffff;
+        background-color: #000000;
+        transition: background-color 0.2s ease;
+        pointer-events: none;
+      }
+
+      .work-card:hover .work-card-best-badge {
+        background-color: var(--accent);
+      }
+
+      .work-card-video-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 3;
+        padding: 4px 8px;
+        font-family: var(--font-serif);
+        font-size: 0.66rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        line-height: 1;
+        color: #000000;
+        background-color: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(0, 0, 0, 0.14);
+        pointer-events: none;
+      }
+
+      .work-card-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 18px 16px;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.72) 0%,
+          rgba(0, 0, 0, 0.22) 48%,
+          rgba(0, 0, 0, 0) 100%
+        );
+        opacity: 0;
+        transition: opacity 0.28s ease;
+        pointer-events: none;
+      }
+
+      .work-card:hover .work-card-overlay,
+      .work-card:focus-visible .work-card-overlay {
+        opacity: 1;
+      }
+
+      .work-card-title {
+        font-family: var(--font-serif);
+        font-size: 1.02rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: #ffffff;
+        line-height: 1.35;
+        word-break: keep-all;
+      }
+
+      .work-card-sub {
+        margin-top: 4px;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .work-card-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 16px;
+        text-align: center;
+        background-color: #f4f4f4;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+      }
+
+      .archive-empty {
+        padding: 84px 24px;
+        text-align: center;
+        font-family: var(--font-serif);
+        font-size: 1.05rem;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+      }
+
+      /* ==========================================================================
+         Work Detail View (Minimal — Original Artwork + Title + Year + Description)
+         ========================================================================== */
+      .detail-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: clamp(28px, 4vw, 56px) clamp(20px, 4.5vw, 56px) 96px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .detail-stage {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .detail-img,
+      .detail-video {
+        max-width: 100%;
+        max-height: calc(100dvh - var(--header-height) - 140px);
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      .detail-video {
+        width: 100%;
+        background-color: #000000;
+      }
+
+      .detail-info {
+        width: 100%;
+        max-width: 720px;
+        margin-top: clamp(28px, 4vw, 44px);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .detail-title {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: 0.03em;
+        color: var(--text);
+        word-break: keep-all;
+      }
+
+      .detail-year {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 0.92rem;
+        letter-spacing: 0.14em;
+        color: var(--text-muted);
+      }
+
+      .detail-desc {
+        margin: 8px 0 0;
+        font-size: 0.95rem;
+        line-height: 1.85;
+        color: var(--text);
+        word-break: keep-all;
+      }
+
+      /* ==========================================================================
+         Responsive Breakpoints
+         PC: 1024px+ (3 cols)
+         Tablet: 768px–1023px (2 cols)
+         Mobile: <=767px (2 cols)
+         ========================================================================== */
+      @media (max-width: 1023px) {
+        :root {
+          --header-height: 100px;
+        }
+
+        .archive-page {
+          padding: 28px 28px 80px;
+        }
+
+        .best-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 20px;
+        }
+
+        .masonry-board {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 20px;
+        }
+
+        .detail-img,
+        .detail-video {
+          max-height: calc(100dvh - var(--header-height) - 120px);
+        }
+
+        .about-layout {
+          grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+          gap: 36px;
+        }
+      }
+
+      @media (max-width: 767px) {
+        :root {
+          --header-height: 90px;
+          --intro-object-position: center 42%;
+        }
+
+        .site-header {
+          gap: 10px;
+          padding: 0 12px;
+        }
+
+        .brand-button {
+          font-size: 1.32rem;
+          letter-spacing: 0.2em;
+          text-indent: 0.2em;
+        }
+
+        .header-nav {
+          gap: 8px;
+        }
+
+        .nav-item {
+          font-size: 0.76rem;
+          letter-spacing: 0.14em;
+          text-indent: 0.14em;
+          padding: 4px 1px;
+        }
+
+        .nav-sep {
+          font-size: 0.68rem;
+        }
+
+        .intro-title {
+          font-size: clamp(1.55rem, 6.8vw, 2.35rem);
+          letter-spacing: 0.16em;
+          text-indent: 0.16em;
+          max-width: 100%;
+        }
+
+        .intro-subtitle {
+          font-size: 0.68rem;
+          letter-spacing: 0.14em;
+          text-indent: 0.14em;
+          max-width: 100%;
+        }
+
+        .archive-page {
+          padding: 20px 14px 68px;
+        }
+
+        .best-section {
+          margin-bottom: 40px;
+        }
+
+        .best-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+
+        .masonry-board {
+          gap: 12px;
+        }
+
+        .section-bar {
+          margin-bottom: 16px;
+          padding-bottom: 10px;
+        }
+
+        .section-label {
+          font-size: 0.88rem;
+          letter-spacing: 0.15em;
+        }
+
+        .section-count {
+          font-size: 0.74rem;
+        }
+
+        .work-card-best-badge {
+          top: 7px;
+          left: 7px;
+          padding: 3px 7px;
+          font-size: 0.6rem;
+          letter-spacing: 0.12em;
+        }
+
+        .work-card-video-badge {
+          top: 7px;
+          right: 7px;
+          padding: 3px 6px;
+          font-size: 0.58rem;
+          letter-spacing: 0.1em;
+        }
+
+        .work-card-overlay {
+          padding: 12px 10px;
+        }
+
+        .work-card-title {
+          font-size: 0.86rem;
+        }
+
+        .work-card-sub {
+          font-size: 0.64rem;
+        }
+
+        .about-page {
+          padding: 28px 18px 72px;
+        }
+
+        .about-layout {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .about-frame {
+          max-width: 280px;
+        }
+
+        .about-bio p {
+          font-size: 0.94rem;
+        }
+
+        .about-profile-list {
+          grid-template-columns: 82px 1fr;
+          font-size: 0.88rem;
+        }
+
+        .detail-page {
+          padding: 24px 14px 72px;
+        }
+
+        .detail-img,
+        .detail-video {
+          max-height: calc(100dvh - var(--header-height) - 100px);
+        }
+
+        .detail-info {
+          margin-top: 24px;
+          gap: 10px;
+        }
+
+        .detail-title {
+          font-size: 1.38rem;
+        }
+
+        .detail-year {
+          font-size: 0.84rem;
+        }
+
+        .detail-desc {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header id="site-header" class="site-header">
+        <button
+          type="button"
+          id="brand-btn"
+          class="brand-button"
+          aria-label="YOON ARCHIVE 인트로 화면으로 이동"
+        >
+          YOON ARCHIVE
+        </button>
+        <nav class="header-nav" aria-label="아카이브 메뉴">
+          <button type="button" class="nav-item" data-tab="about">ABOUT</button>
+          <span class="nav-sep" aria-hidden="true">/</span>
+          <button type="button" class="nav-item" data-tab="all">ALL</button>
+          <span class="nav-sep" aria-hidden="true">/</span>
+          <button type="button" class="nav-item" data-tab="video">VIDEO</button>
+          <span class="nav-sep" aria-hidden="true">/</span>
+          <button type="button" class="nav-item" data-tab="edit">EDIT</button>
+        </nav>
+      </header>
+
+      <main id="view-stage" class="view-stage"></main>
+    </div>
+
+    <script>
+      /* ==========================================================================
+         YOON ARCHIVE — Site & Media Data (Single source of truth)
+         새 작업을 projects 배열에 추가하면 ALL / VIDEO / EDIT에 자동 반영됩니다.
+         필수 속성: title, category, image, description, year, type, best
+         ========================================================================== */
+      const SITE_DATA = {
+        siteTitle: "YOON ARCHIVE",
+        siteSubtitle: "Personal Design & Visual Archive",
+        intro: {
+          video: "assets/인트로영상.mp4",
+          poster: "assets/thumbs/intro-poster.jpg",
+        },
+        about: {
+          image: "assets/about.jpg",
+          thumb: "assets/thumbs/about-thumb.webp",
+          name: "주윤영",
+          school: "한경국립대학교",
+          studentId: "24학번",
+          birth: "2004. 02. 29",
+          interests: "그림, 영화, 책",
+          mbti: "INTP",
+          bio: [
+            "2004년 2월 29일에 태어나 한경국립대학교에서 디자인을 공부하고 있는 24학번 주윤영입니다.",
+            "그림과 영화, 책 속의 장면과 이야기에서 영감을 얻으며, 매체의 경계를 두지 않고 떠오르는 생각을 시각적인 형태로 기록하고 있습니다.",
+            "생각이 많은 INTP의 시선으로, 이곳에 작업의 조각들을 차곡차곡 아카이브합니다.",
+          ],
+        },
+      };
+
+      const projects = [
+        /* ---------------- BEST 작품 (파일명 B 표시 3작품) ---------------- */
+        {
+          id: "B-연작포스터3",
+          title: "B-연작포스터3",
+          category: "edit",
+          image: "assets/B-연작포스터3.png",
+          thumb: "assets/thumbs/B-연작포스터3.webp",
+          detailImage: "assets/thumbs/B-연작포스터3-detail.webp",
+          description: "연작 포스터 시리즈 작업.",
+          year: "2026",
+          type: "image",
+          best: true,
+          width: 4961,
+          height: 7016,
+          duration: null,
+        },
+        {
+          id: "B_타이포그래피 포스터 환상체",
+          title: "B_타이포그래피 포스터 환상체",
+          category: "edit",
+          image: "assets/B_타이포그래피 포스터 환상체.png",
+          thumb: "assets/thumbs/B_타이포그래피 포스터 환상체.webp",
+          detailImage: "assets/thumbs/B_타이포그래피 포스터 환상체-detail.webp",
+          description: "타이포그래피 포스터 작업.",
+          year: "2026",
+          type: "image",
+          best: true,
+          width: 4961,
+          height: 7016,
+          duration: null,
+        },
+        {
+          id: "B-aivideo",
+          title: "B-aivideo",
+          category: "video",
+          image: "assets/B-aivideo.mp4",
+          thumb: "assets/thumbs/B-aivideo.jpg",
+          detailImage: "assets/B-aivideo.mp4",
+          description: "AI 영상 작업.",
+          year: "2026",
+          type: "video",
+          best: true,
+          width: 1920,
+          height: 1080,
+          duration: 159.6,
+        },
+
+        /* ---------------- VIDEO 작업물 ---------------- */
+        {
+          id: "3d 애니메이션 1학기",
+          title: "3d 애니메이션 1학기",
+          category: "video",
+          image: "assets/3d 애니메이션 1학기.mp4",
+          thumb: "assets/thumbs/3d 애니메이션 1학기.jpg",
+          detailImage: "assets/3d 애니메이션 1학기.mp4",
+          description: "3D 애니메이션 작업.",
+          year: "2026",
+          type: "video",
+          best: false,
+          width: 1920,
+          height: 1080,
+          duration: 16.7,
+        },
+        {
+          id: "3d 애니메이션 2학기",
+          title: "3d 애니메이션 2학기",
+          category: "video",
+          image: "assets/3d 애니메이션 2학기.mp4",
+          thumb: "assets/thumbs/3d 애니메이션 2학기.jpg",
+          detailImage: "assets/3d 애니메이션 2학기.mp4",
+          description: "3D 애니메이션 작업.",
+          year: "2026",
+          type: "video",
+          best: false,
+          width: 1920,
+          height: 1080,
+          duration: 72.7,
+        },
+        {
+          id: "단편영상",
+          title: "단편영상",
+          category: "video",
+          image: "assets/단편영상.mp4",
+          thumb: "assets/thumbs/단편영상.jpg",
+          detailImage: "assets/단편영상.mp4",
+          description: "단편 영상 작업.",
+          year: "2026",
+          type: "video",
+          best: false,
+          width: 1280,
+          height: 720,
+          duration: 112.2,
+        },
+        {
+          id: "애니메이션",
+          title: "애니메이션",
+          category: "video",
+          image: "assets/애니메이션.mp4",
+          thumb: "assets/thumbs/애니메이션.jpg",
+          detailImage: "assets/애니메이션.mp4",
+          description: "2D 애니메이션 작업.",
+          year: "2026",
+          type: "video",
+          best: false,
+          width: 1920,
+          height: 1080,
+          duration: 8.2,
+        },
+
+        /* ---------------- EDIT 작업물 ---------------- */
+        {
+          id: "연작포스터1",
+          title: "연작포스터1",
+          category: "edit",
+          image: "assets/연작포스터1.png",
+          thumb: "assets/thumbs/연작포스터1.webp",
+          detailImage: "assets/thumbs/연작포스터1-detail.webp",
+          description: "연작 포스터 시리즈 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 4961,
+          height: 7016,
+          duration: null,
+        },
+        {
+          id: "프랑켄슈타인표지",
+          title: "프랑켄슈타인표지",
+          category: "edit",
+          image: "assets/프랑켄슈타인표지.png",
+          thumb: "assets/thumbs/프랑켄슈타인표지.webp",
+          detailImage: "assets/thumbs/프랑켄슈타인표지-detail.webp",
+          description: "북커버 및 그래픽 디자인 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 10334,
+          height: 14617,
+          duration: null,
+        },
+        {
+          id: "타이포그래피 포토",
+          title: "타이포그래피 포토",
+          category: "edit",
+          image: "assets/타이포그래피 포토.jpg",
+          thumb: "assets/thumbs/타이포그래피 포토.webp",
+          detailImage: "assets/thumbs/타이포그래피 포토-detail.webp",
+          description: "타이포그래피 포토 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 3024,
+          height: 3024,
+          duration: null,
+        },
+        {
+          id: "디지털그래픽",
+          title: "디지털그래픽",
+          category: "edit",
+          image: "assets/디지털그래픽.jpg",
+          thumb: "assets/thumbs/디지털그래픽.webp",
+          detailImage: "assets/디지털그래픽.jpg",
+          description: "디지털 그래픽 작업.",
+          year: "2025",
+          type: "image",
+          best: false,
+          width: 1645,
+          height: 2337,
+          duration: null,
+        },
+        {
+          id: "알파벳",
+          title: "알파벳",
+          category: "edit",
+          image: "assets/알파벳.png",
+          thumb: "assets/thumbs/알파벳.webp",
+          detailImage: "assets/thumbs/알파벳-detail.webp",
+          description: "알파벳 타이포그래피 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 3508,
+          height: 2481,
+          duration: null,
+        },
+        {
+          id: "잡지1",
+          title: "잡지1",
+          category: "edit",
+          image: "assets/잡지1.png",
+          thumb: "assets/thumbs/잡지1.webp",
+          detailImage: "assets/잡지1.png",
+          description: "출판 및 매거진 편집 디자인 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 595,
+          height: 842,
+          duration: null,
+        },
+        {
+          id: "연작포스터2",
+          title: "연작포스터2",
+          category: "edit",
+          image: "assets/연작포스터2.png",
+          thumb: "assets/thumbs/연작포스터2.webp",
+          detailImage: "assets/thumbs/연작포스터2-detail.webp",
+          description: "연작 포스터 시리즈 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 4961,
+          height: 7016,
+          duration: null,
+        },
+        {
+          id: "애니일러1",
+          title: "애니일러1",
+          category: "edit",
+          image: "assets/애니일러1.png",
+          thumb: "assets/thumbs/애니일러1.webp",
+          detailImage: "assets/애니일러1.png",
+          description: "일러스트레이션 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 987,
+          height: 737,
+          duration: null,
+        },
+        {
+          id: "만화 연출",
+          title: "만화 연출",
+          category: "edit",
+          image: "assets/만화 연출.jpg",
+          thumb: "assets/thumbs/만화 연출.webp",
+          detailImage: "assets/만화 연출.jpg",
+          description: "만화 연출 및 그래픽 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 2480,
+          height: 3508,
+          duration: null,
+        },
+        {
+          id: "텍스트포스터",
+          title: "텍스트포스터",
+          category: "edit",
+          image: "assets/텍스트포스터.png",
+          thumb: "assets/thumbs/텍스트포스터.webp",
+          detailImage: "assets/텍스트포스터.png",
+          description: "포스터 디자인 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 2481,
+          height: 3508,
+          duration: null,
+        },
+        {
+          id: "유리패턴",
+          title: "유리패턴",
+          category: "edit",
+          image: "assets/유리패턴.png",
+          thumb: "assets/thumbs/유리패턴.webp",
+          detailImage: "assets/thumbs/유리패턴-detail.webp",
+          description: "패턴 그래픽 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 4725,
+          height: 8268,
+          duration: null,
+        },
+        {
+          id: "잡지2",
+          title: "잡지2",
+          category: "edit",
+          image: "assets/잡지2.png",
+          thumb: "assets/thumbs/잡지2.webp",
+          detailImage: "assets/잡지2.png",
+          description: "출판 및 매거진 편집 디자인 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 595,
+          height: 842,
+          duration: null,
+        },
+        {
+          id: "시리얼목업",
+          title: "시리얼목업",
+          category: "edit",
+          image: "assets/시리얼목업.png",
+          thumb: "assets/thumbs/시리얼목업.webp",
+          detailImage: "assets/시리얼목업.png",
+          description: "패키지 디자인 목업 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 469,
+          height: 609,
+          duration: null,
+        },
+        {
+          id: "타이포그래피포토2",
+          title: "타이포그래피포토2",
+          category: "edit",
+          image: "assets/타이포그래피포토2.jpg",
+          thumb: "assets/thumbs/타이포그래피포토2.webp",
+          detailImage: "assets/타이포그래피포토2.jpg",
+          description: "타이포그래피 포토 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 2501,
+          height: 2096,
+          duration: null,
+        },
+        {
+          id: "일러스트",
+          title: "일러스트",
+          category: "edit",
+          image: "assets/일러스트.jpg",
+          thumb: "assets/thumbs/일러스트.webp",
+          detailImage: "assets/thumbs/일러스트-detail.webp",
+          description: "일러스트레이션 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 2923,
+          height: 4134,
+          duration: null,
+        },
+        {
+          id: "애니일러2",
+          title: "애니일러2",
+          category: "edit",
+          image: "assets/애니일러2.png",
+          thumb: "assets/thumbs/애니일러2.webp",
+          detailImage: "assets/애니일러2.png",
+          description: "일러스트레이션 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 988,
+          height: 650,
+          duration: null,
+        },
+        {
+          id: "인포그래픽",
+          title: "인포그래픽",
+          category: "edit",
+          image: "assets/인포그래픽.png",
+          thumb: "assets/thumbs/인포그래픽.webp",
+          detailImage: "assets/인포그래픽.png",
+          description: "인포그래픽 디자인 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 2481,
+          height: 3508,
+          duration: null,
+        },
+        {
+          id: "잡지3",
+          title: "잡지3",
+          category: "edit",
+          image: "assets/잡지3.png",
+          thumb: "assets/thumbs/잡지3.webp",
+          detailImage: "assets/잡지3.png",
+          description: "출판 및 매거진 편집 디자인 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 595,
+          height: 842,
+          duration: null,
+        },
+        {
+          id: "캐릭터일러스트",
+          title: "캐릭터일러스트",
+          category: "edit",
+          image: "assets/캐릭터일러스트.jpg",
+          thumb: "assets/thumbs/캐릭터일러스트.webp",
+          detailImage: "assets/캐릭터일러스트.jpg",
+          description: "캐릭터 일러스트레이션 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 1802,
+          height: 1549,
+          duration: null,
+        },
+        {
+          id: "컷만화",
+          title: "컷만화",
+          category: "edit",
+          image: "assets/컷만화.jpg",
+          thumb: "assets/thumbs/컷만화.webp",
+          detailImage: "assets/컷만화.jpg",
+          description: "컷만화 및 그래픽 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 1748,
+          height: 2480,
+          duration: null,
+        },
+        {
+          id: "잡지4",
+          title: "잡지4",
+          category: "edit",
+          image: "assets/잡지4.png",
+          thumb: "assets/thumbs/잡지4.webp",
+          detailImage: "assets/잡지4.png",
+          description: "출판 및 매거진 편집 디자인 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 595,
+          height: 842,
+          duration: null,
+        },
+        {
+          id: "애니일러3",
+          title: "애니일러3",
+          category: "edit",
+          image: "assets/애니일러3.png",
+          thumb: "assets/thumbs/애니일러3.webp",
+          detailImage: "assets/애니일러3.png",
+          description: "일러스트레이션 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 983,
+          height: 735,
+          duration: null,
+        },
+        {
+          id: "일러스트2",
+          title: "일러스트2",
+          category: "edit",
+          image: "assets/일러스트2.jpg",
+          thumb: "assets/thumbs/일러스트2.webp",
+          detailImage: "assets/thumbs/일러스트2-detail.webp",
+          description: "일러스트레이션 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 2923,
+          height: 4134,
+          duration: null,
+        },
+        {
+          id: "잡지5",
+          title: "잡지5",
+          category: "edit",
+          image: "assets/잡지5.png",
+          thumb: "assets/thumbs/잡지5.webp",
+          detailImage: "assets/잡지5.png",
+          description: "출판 및 매거진 편집 디자인 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 595,
+          height: 842,
+          duration: null,
+        },
+        {
+          id: "애니일러4",
+          title: "애니일러4",
+          category: "edit",
+          image: "assets/애니일러4.png",
+          thumb: "assets/thumbs/애니일러4.webp",
+          detailImage: "assets/애니일러4.png",
+          description: "일러스트레이션 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 987,
+          height: 737,
+          duration: null,
+        },
+        {
+          id: "잡지6",
+          title: "잡지6",
+          category: "edit",
+          image: "assets/잡지6.png",
+          thumb: "assets/thumbs/잡지6.webp",
+          detailImage: "assets/잡지6.png",
+          description: "출판 및 매거진 편집 디자인 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 595,
+          height: 842,
+          duration: null,
+        },
+        {
+          id: "애니일러5",
+          title: "애니일러5",
+          category: "edit",
+          image: "assets/애니일러5.png",
+          thumb: "assets/thumbs/애니일러5.webp",
+          detailImage: "assets/애니일러5.png",
+          description: "일러스트레이션 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 985,
+          height: 735,
+          duration: null,
+        },
+        {
+          id: "애니일러6",
+          title: "애니일러6",
+          category: "edit",
+          image: "assets/애니일러6.png",
+          thumb: "assets/thumbs/애니일러6.webp",
+          detailImage: "assets/애니일러6.png",
+          description: "일러스트레이션 작업.",
+          year: "2026",
+          type: "image",
+          best: false,
+          width: 986,
+          height: 737,
+          duration: null,
+        },
+      ];
+
+      /* ==========================================================================
+         Lightweight Vanilla SPA Router & Renderer
+         ========================================================================== */
+      (function () {
+        const headerEl = document.getElementById("site-header");
+        const brandBtn = document.getElementById("brand-btn");
+        const navButtons = Array.from(document.querySelectorAll(".nav-item"));
+        const stageEl = document.getElementById("view-stage");
+
+        const savedScroll = { all: 0, video: 0, edit: 0 };
+        let currentRoute = null;
+
+        function getProjectId(p) {
+          return p.id || p.title;
+        }
+
+        function safeURI(path) {
+          return path ? encodeURI(path) : "";
+        }
+
+        function escapeHTML(str) {
+          return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function parseHash(rawHash) {
+          const cleaned = (rawHash || "#/").replace(/^#/, "");
+          const [pathPart, queryPart] = cleaned.split("?");
+          const path = pathPart.startsWith("/") ? pathPart : "/" + pathPart;
+          const params = new URLSearchParams(queryPart || "");
+
+          if (path === "/" || path === "") return { view: "intro", category: null, workId: null, from: "all" };
+          if (path === "/about") return { view: "about", category: "about", workId: null, from: "all" };
+          if (path === "/all") return { view: "archive", category: "all", workId: null, from: "all" };
+          if (path === "/video") return { view: "archive", category: "video", workId: null, from: "video" };
+          if (path === "/edit") return { view: "archive", category: "edit", workId: null, from: "edit" };
+          if (path.startsWith("/work/")) {
+            const workId = decodeURIComponent(path.slice("/work/".length));
+            const fromParam = params.get("from");
+            const from = fromParam === "video" || fromParam === "edit" || fromParam === "all" ? fromParam : "all";
+            return { view: "detail", category: from, workId, from };
+          }
+          return { view: "intro", category: null, workId: null, from: "all" };
+        }
+
+        function buildHash(route) {
+          if (route.view === "intro") return "#/";
+          if (route.view === "about") return "#/about";
+          if (route.view === "archive") return "#/" + (route.category || "all");
+          if (route.view === "detail" && route.workId) {
+            const from = route.from || "all";
+            return `#/work/${encodeURIComponent(route.workId)}?from=${encodeURIComponent(from)}`;
+          }
+          return "#/";
+        }
+
+        function saveCurrentScroll() {
+          if (currentRoute && currentRoute.view === "archive") {
+            const scroller = stageEl.querySelector(".view-scroll");
+            if (scroller) {
+              savedScroll[currentRoute.category || "all"] = scroller.scrollTop;
+            }
+          }
+        }
+
+        function navigateTo(route, resetScroll = false) {
+          saveCurrentScroll();
+          if (resetScroll && route.view === "archive") {
+            savedScroll[route.category || "all"] = 0;
+          }
+          const target = buildHash(route);
+          if (window.location.hash !== target) {
+            window.location.hash = target;
+          } else {
+            render(route);
+          }
+        }
+
+        function updateHeader(route) {
+          const isIntro = route.view === "intro";
+          headerEl.classList.toggle("is-intro", isIntro);
+
+          let activeTab = null;
+          if (route.view === "about") activeTab = "about";
+          else if (route.view === "archive") activeTab = route.category || "all";
+          else if (route.view === "detail") activeTab = route.from || "all";
+
+          navButtons.forEach((btn) => {
+            const isActive = btn.dataset.tab === activeTab;
+            btn.classList.toggle("is-active", isActive);
+            if (isActive) btn.setAttribute("aria-current", "page");
+            else btn.removeAttribute("aria-current");
+          });
+        }
+
+        /* ---------------- View Renderers ---------------- */
+        function renderIntro() {
+          stageEl.innerHTML = `
+            <section class="intro-stage" aria-label="YOON ARCHIVE 인트로">
+              <video
+                id="intro-video"
+                class="intro-media"
+                src="${safeURI(SITE_DATA.intro.video)}"
+                poster="${safeURI(SITE_DATA.intro.poster)}"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+              ></video>
+              <div class="intro-veil" aria-hidden="true"></div>
+              <div class="intro-content">
+                <h1 class="intro-title">${escapeHTML(SITE_DATA.siteTitle)}</h1>
+                <p class="intro-subtitle">${escapeHTML(SITE_DATA.siteSubtitle)}</p>
+                <button type="button" id="intro-enter-btn" class="intro-enter-btn">
+                  ENTER ARCHIVE
+                </button>
+                <button type="button" id="intro-play-btn" class="intro-play-btn" hidden>
+                  배경 영상 재생하기
+                </button>
+              </div>
+            </section>
+          `;
+
+          const video = document.getElementById("intro-video");
+          const playBtn = document.getElementById("intro-play-btn");
+          const enterBtn = document.getElementById("intro-enter-btn");
+
+          enterBtn.addEventListener("click", () => {
+            navigateTo({ view: "archive", category: "all" }, true);
+          });
+
+          if (video) {
+            video.muted = true;
+            video.defaultMuted = true;
+
+            video.addEventListener("error", () => {
+              const fallback = document.createElement("img");
+              fallback.className = "intro-media";
+              fallback.src = safeURI(SITE_DATA.intro.poster);
+              fallback.alt = "YOON ARCHIVE 인트로 배경";
+              video.replaceWith(fallback);
+              playBtn.hidden = true;
+            });
+
+            const p = video.play();
+            if (p && typeof p.then === "function") {
+              p.catch(() => {
+                playBtn.hidden = false;
+              });
+            }
+
+            playBtn.addEventListener("click", () => {
+              video.muted = true;
+              video
+                .play()
+                .then(() => {
+                  playBtn.hidden = true;
+                })
+                .catch(() => {
+                  playBtn.hidden = false;
+                });
+            });
+          }
+        }
+
+        function renderAbout() {
+          const a = SITE_DATA.about;
+          const bioHTML = a.bio.map((line) => `<p>${escapeHTML(line)}</p>`).join("");
+
+          stageEl.innerHTML = `
+            <div class="view-scroll">
+              <section class="about-page" aria-label="ABOUT 주윤영">
+                <div class="about-layout">
+                  <div class="about-visual">
+                    <div class="about-frame">
+                      <img
+                        id="about-portrait"
+                        class="about-img"
+                        src="${safeURI(a.thumb || a.image)}"
+                        data-fallback="${safeURI(a.image)}"
+                        alt="${escapeHTML(a.name)} 프로필 이미지"
+                      />
+                    </div>
+                    <div class="about-caption">YOON ARCHIVE · ${escapeHTML(a.name)}</div>
+                  </div>
+
+                  <div class="about-content">
+                    <div>
+                      <div class="about-eyebrow">ABOUT</div>
+                      <h1 class="about-name">${escapeHTML(a.name)}</h1>
+                      <p class="about-sub">${escapeHTML(a.school)} ${escapeHTML(a.studentId)}</p>
+                    </div>
+
+                    <div class="about-bio">
+                      ${bioHTML}
+                    </div>
+
+                    <dl class="about-profile-list">
+                      <dt>이름</dt>
+                      <dd>${escapeHTML(a.name)}</dd>
+                      <dt>소속</dt>
+                      <dd>${escapeHTML(a.school)}</dd>
+                      <dt>학번</dt>
+                      <dd>${escapeHTML(a.studentId)}</dd>
+                      <dt>생년월일</dt>
+                      <dd>${escapeHTML(a.birth)}</dd>
+                      <dt>관심 분야</dt>
+                      <dd>${escapeHTML(a.interests)}</dd>
+                      <dt>MBTI</dt>
+                      <dd>${escapeHTML(a.mbti)}</dd>
+                    </dl>
+                  </div>
+                </div>
+              </section>
+            </div>
+          `;
+
+          const img = document.getElementById("about-portrait");
+          if (img) {
+            img.addEventListener("error", () => {
+              const fb = img.dataset.fallback;
+              if (fb && img.getAttribute("src") !== fb) {
+                img.src = fb;
+              }
+            });
+          }
+        }
+
+        function createWorkCard(work, fromCategory, options = {}) {
+          const isBestCard = Boolean(work.best) && options.showBestBadge !== false;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "work-card" + (isBestCard ? " is-best" : "");
+          btn.setAttribute("aria-label", `${work.title} 상세 보기`);
+
+          const primarySrc = work.thumb || (work.type === "image" ? work.image : "");
+          const fallbackSrc = work.type === "image" ? work.image : "";
+
+          const catLabel = work.category ? work.category.toUpperCase() : "WORK";
+          const subText = `${catLabel}${work.year ? " · " + work.year : ""}`;
+
+          btn.innerHTML = `
+            <div class="work-card-media">
+              ${isBestCard ? `<span class="work-card-best-badge">BEST</span>` : ""}
+              ${work.type === "video" ? `<span class="work-card-video-badge">VIDEO</span>` : ""}
+              ${
+                primarySrc
+                  ? `<img
+                      class="work-card-img"
+                      src="${safeURI(primarySrc)}"
+                      alt="${escapeHTML(work.title)}"
+                      loading="${isBestCard ? "eager" : "lazy"}"
+                      decoding="async"
+                    />`
+                  : `<div class="work-card-fallback"><strong>${escapeHTML(work.title)}</strong></div>`
+              }
+              <div class="work-card-overlay">
+                <span class="work-card-title">${escapeHTML(work.title)}</span>
+                <span class="work-card-sub">${escapeHTML(subText)}</span>
+              </div>
+            </div>
+          `;
+
+          const img = btn.querySelector(".work-card-img");
+          if (img) {
+            let triedFallback = false;
+            img.addEventListener("error", () => {
+              const encodedFb = safeURI(fallbackSrc);
+              if (!triedFallback && encodedFb && img.getAttribute("src") !== encodedFb) {
+                triedFallback = true;
+                img.src = encodedFb;
+              } else {
+                const fbDiv = document.createElement("div");
+                fbDiv.className = "work-card-fallback";
+                fbDiv.innerHTML = `<strong>${escapeHTML(work.title)}</strong><span>${escapeHTML(work.category.toUpperCase())}</span>`;
+                img.replaceWith(fbDiv);
+              }
+            });
+          }
+
+          btn.addEventListener("click", () => {
+            navigateTo({
+              view: "detail",
+              workId: getProjectId(work),
+              from: fromCategory,
+            });
+          });
+
+          return btn;
+        }
+
+        function renderArchive(category) {
+          const isAll = category === "all";
+          let filtered = projects;
+          if (category === "video") filtered = projects.filter((p) => p.category === "video");
+          else if (category === "edit") filtered = projects.filter((p) => p.category === "edit");
+
+          // ALL: Exactly top 3 BEST items separated above, zero duplication in grid below
+          const bestWorks = isAll ? filtered.filter((p) => p.best === true).slice(0, 3) : [];
+          const bestSet = new Set(bestWorks.map(getProjectId));
+          const gridWorks = isAll
+            ? filtered.filter((p) => !bestSet.has(getProjectId(p)))
+            : filtered;
+
+          const labelMap = { all: "ALL ARCHIVE", video: "VIDEO ARCHIVE", edit: "EDIT ARCHIVE" };
+          const sectionTitle = labelMap[category] || "ALL ARCHIVE";
+
+          stageEl.innerHTML = `
+            <div class="view-scroll">
+              <section class="archive-page" aria-label="${sectionTitle}">
+                ${
+                  bestWorks.length > 0
+                    ? `
+                      <div class="best-section">
+                        <div class="section-bar">
+                          <span class="section-label">BEST SELECTION</span>
+                          <span class="section-count">${String(bestWorks.length).padStart(2, "0")} WORKS</span>
+                        </div>
+                        <div id="best-grid" class="best-grid"></div>
+                      </div>
+                    `
+                    : ""
+                }
+
+                <div class="section-bar">
+                  <span class="section-label">${isAll && bestWorks.length > 0 ? "ARCHIVE" : sectionTitle}</span>
+                  <span class="section-count">${gridWorks.length} WORKS</span>
+                </div>
+
+                ${
+                  gridWorks.length > 0
+                    ? `<div id="masonry-board" class="masonry-board"></div>`
+                    : `<div class="archive-empty">등록된 작업물이 없습니다.</div>`
+                }
+              </section>
+            </div>
+          `;
+
+          if (bestWorks.length > 0) {
+            const bestGridEl = document.getElementById("best-grid");
+            bestWorks.forEach((work) => {
+              bestGridEl.appendChild(createWorkCard(work, category, { showBestBadge: true }));
+            });
+          }
+
+          if (gridWorks.length > 0) {
+            const boardEl = document.getElementById("masonry-board");
+            gridWorks.forEach((work) => {
+              boardEl.appendChild(createWorkCard(work, category));
+            });
+          }
+
+          // Restore scroll position smoothly if returning from detail view
+          const scroller = stageEl.querySelector(".view-scroll");
+          const targetY = savedScroll[category] || 0;
+          if (scroller && targetY > 0) {
+            requestAnimationFrame(() => {
+              scroller.scrollTop = targetY;
+            });
+          }
+        }
+
+        function renderDetail(workId) {
+          const work = projects.find((p) => getProjectId(p) === workId);
+
+          if (!work) {
+            stageEl.innerHTML = `
+              <div class="view-scroll">
+                <section class="detail-page">
+                  <div class="archive-empty">해당 작업물을 찾을 수 없습니다.</div>
+                </section>
+              </div>
+            `;
+            return;
+          }
+
+          const originalSrc = work.image || "";
+          const posterSrc = work.thumb || "";
+          const yearText = (work.year || "").trim();
+          const descText = (work.description || "").trim();
+
+          stageEl.innerHTML = `
+            <div class="view-scroll">
+              <article class="detail-page" aria-label="${escapeHTML(work.title)}">
+                <div class="detail-stage">
+                  ${
+                    work.type === "video"
+                      ? `<video
+                          id="detail-video"
+                          class="detail-video"
+                          controls
+                          playsinline
+                          preload="metadata"
+                          poster="${safeURI(posterSrc)}"
+                        >
+                          <source src="${safeURI(originalSrc)}" type="video/mp4" />
+                        </video>`
+                      : `<img
+                          id="detail-img"
+                          class="detail-img"
+                          src="${safeURI(originalSrc)}"
+                          alt="${escapeHTML(work.title)}"
+                        />`
+                  }
+                </div>
+
+                <div class="detail-info">
+                  <h1 class="detail-title">${escapeHTML(work.title)}</h1>
+                  ${yearText ? `<p class="detail-year">${escapeHTML(yearText)}</p>` : ""}
+                  ${descText ? `<p class="detail-desc">${escapeHTML(descText)}</p>` : ""}
+                </div>
+              </article>
+            </div>
+          `;
+        }
+
+        function render(route) {
+          currentRoute = route;
+          updateHeader(route);
+
+          if (route.view === "intro") renderIntro();
+          else if (route.view === "about") renderAbout();
+          else if (route.view === "detail") renderDetail(route.workId);
+          else renderArchive(route.category || "all");
+        }
+
+        /* ---------------- Wire Header & History ---------------- */
+        brandBtn.addEventListener("click", () => navigateTo({ view: "intro" }));
+
+        navButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.tab;
+            if (tab === "about") navigateTo({ view: "about" });
+            else navigateTo({ view: "archive", category: tab }, true);
+          });
+        });
+
+        window.addEventListener("hashchange", () => {
+          saveCurrentScroll();
+          render(parseHash(window.location.hash));
+        });
+
+        if (!window.location.hash) {
+          window.history.replaceState(null, "", "#/");
+        }
+        render(parseHash(window.location.hash));
+      })();
+    </script>
+  </body>
+</html>
